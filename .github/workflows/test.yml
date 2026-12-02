@@ -8,8 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # 24 = the Docker image (node:24.22.2), 26 = current LTS
-        node-version: ['24.22.2', '26.x']
+        # 24 = the Docker image (node:24.23.0), 26 = current LTS
+        node-version: ['24.23.0', '26.x']
     steps:
       - name: Checkout
         uses: actions/checkout@v7
