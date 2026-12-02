@@ -118,7 +118,7 @@ All defaults are configurable via environment variables:
   - Server tests use Fastify `inject` (no port)
   - Snapshots in `src/snapshots/` hold SVG digests per seed. They guard "the same seed always draws the same logo";
     a failure after a dependency upgrade means logos changed. Update only on purpose: `npx ava --update-snapshots`
-- Requires Node 24 (Dockerfile pins `node:24.22.2`). `canvas` is forced to 3.x via `resolutions` because trianglify
+- Requires Node 24 (Dockerfile pins `node:24.23.0`). `canvas` is forced to 3.x via `resolutions` because trianglify
   pulls canvas 2, which does not build on Node 24. Only `toSVG()` is used, so canvas never affects the output
 - Tests also live in `src/spec/` (HTTP over `fastify.inject`, golden files in `fixtures/golden/`: SVG byte-equal,
   PNG pixel-compared with a small tolerance). AVA runs with `workerThreads: false` because native modules
@@ -133,5 +133,5 @@ All defaults are configurable via environment variables:
 - TypeScript stays at 6.0.x until typescript-eslint supports 7. TS 6 rejects `moduleResolution: node`, so `NodeNext` is used.
 - ESLint 10: `eslint-plugin-import` / `eslint-plugin-eslint-comments` are replaced by `eslint-plugin-import-x` /
   `@eslint-community/eslint-plugin-eslint-comments` (same rule names).
-- CI: `test.yml` runs on pull requests (Node 24.22.2 and 26, plus `scripts/docker-smoke.sh`); `publish.yml` runs the tests
+- CI: `test.yml` runs on pull requests (Node 24.23.0 and 26, plus `scripts/docker-smoke.sh`); `publish.yml` runs the tests
   again on main and pushes the image tagged with `package.json` version, so bump the version with every change.
